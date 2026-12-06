@@ -3,7 +3,27 @@
 ![Version](https://img.shields.io/badge/version-v2.0.2-blue.svg)
 ![Status](https://img.shields.io/badge/status-Phase_3_Complete-success.svg)
 
-**Kuventory** is a robust, enterprise-grade, web-based Inventory Management System designed specifically for the operational needs of Kape Uno Bistro.
+**Kuventory** is a web-based inventory, purchasing, sales, and cost control system for single-location and multi-location restaurants.
+
+## Operating Model
+
+- **Owner / Manager Backend**: Purchasing & partial receiving, FIFO / Weighted-Average costing, recipe yield & margin analysis, inter-location transfers, blind/visible stock counts, and audit exports.
+- **Cashier / POS-Facing Workflows**: Replayable POS event ingestion (`PosAdapter`), sale deductions, returns, voids, and daily reconciliation.
+- **Supported Workflows**: Inventory receiving, inter-location transfers, waste & spoilage attribution, blind/visible recounts, recipe & menu costing, purchasing, and financial reporting.
+- **Explicitly Unsupported**: Payroll, general-ledger double-entry tax filing, and raw hardware fiscal printer drivers.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["React 19 + Tailwind + TanStack Query (frontend/)"]
+    DOM["Pure Domain Engine: Ledger · FIFO/WAvg Costing · POS Adapter"]
+    SB["Supabase Postgres + Row-Level Security"]
+    LED["Append-Only stock_ledger + Row-Locked RPCs"]
+
+    UI --> DOM
+    UI --> SB --> LED
+```
 
 ## Purpose
 The primary purpose of Kuventory is to provide a unified platform to track stock levels, manage sales, monitor expenses, and organize supplier relationships, streamlining the restaurant's daily operations.
@@ -94,4 +114,4 @@ Please refer to the `/docs` directory for detailed information regarding the pro
 Kuventory now uses **Supabase Auth** with email/password authentication. The `auth.users` table syncs seamlessly to `public.profiles`. The frontend utilizes robust role-resolution (e.g. Administrator, Cashier, Inventory Staff) to dynamically filter the sidebar and protect routes. True data-level Row Level Security (RLS) is scheduled for Phase 4.
 
 ## License
-This software is proprietary to Kape Uno Bistro. All rights reserved. Unauthorized copying, modification, or distribution is strictly prohibited.
+MIT — see [LICENSE](LICENSE).
