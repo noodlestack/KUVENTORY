@@ -98,22 +98,21 @@ function SidebarNavigation({
     : user?.email || 'User';
 
   return (
-    <div className="flex flex-col h-full bg-card text-card-foreground select-none transition-all duration-200 ease-in-out border-r border-border">
+    <div className="flex flex-col h-full bg-card text-card-foreground select-none border-r border-border">
       {/* Top Header / Brand or Collapsed Toggle Rail */}
       {isCollapsed ? (
         <div className="h-16 shrink-0 flex flex-col items-center justify-center border-b border-border px-2">
-          {/* Top Toggle Button in Collapsed Mode matching ChatGPT (Image 3) */}
           <button
             type="button"
             onClick={onToggleCollapse}
             title="Open sidebar (Ctrl+[)"
-            className="w-10 h-10 rounded-xl bg-muted/60 hover:bg-muted text-foreground flex items-center justify-center border border-border/60 transition-all cursor-pointer shadow-xs"
+            className="w-10 h-10 rounded-lg bg-muted/60 hover:bg-muted text-foreground flex items-center justify-center border border-border/60 transition-colors duration-150 cursor-pointer"
           >
             <SidebarToggleIcon className="w-5 h-5 text-foreground" />
           </button>
         </div>
       ) : (
-        <div className="h-16 shrink-0 flex items-center justify-between border-b border-border px-4 transition-all">
+        <div className="h-16 shrink-0 flex items-center justify-between border-b border-border px-4">
           <Link to="/inventory" className="flex items-center gap-2.5 min-w-0" onClick={closeMobileMenu}>
             <img 
               src="/pics/logo-icon.png" 
@@ -121,8 +120,8 @@ function SidebarNavigation({
               className="h-7 w-auto object-contain shrink-0" 
               onError={(e) => { e.currentTarget.style.display = 'none'; }} 
             />
-            <span className="font-bold text-base tracking-tight text-foreground leading-tight">
-              KUVENTORY
+            <span className="font-semibold text-base tracking-tight text-foreground leading-tight">
+              Kuventory
             </span>
           </Link>
 
@@ -163,9 +162,9 @@ function SidebarNavigation({
             <button
               type="button"
               onClick={onOpenNewSheet}
-              className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 font-semibold text-xs transition-colors cursor-pointer shadow-2xs group"
+              className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary border border-primary/25 font-medium text-xs transition-colors duration-150 cursor-pointer"
             >
-              <PenSquare className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
+              <PenSquare className="w-4 h-4 shrink-0" />
               <span>Daily Worksheet</span>
             </button>
 
@@ -191,7 +190,7 @@ function SidebarNavigation({
               type="button"
               onClick={onOpenNewSheet}
               title="Daily Worksheet"
-              className="w-10 h-10 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+              className="w-10 h-10 rounded-lg bg-primary/10 hover:bg-primary/15 text-primary border border-primary/25 flex items-center justify-center transition-colors duration-150 cursor-pointer"
             >
               <PenSquare className="w-4 h-4" />
             </button>
@@ -212,7 +211,7 @@ function SidebarNavigation({
         {/* Operations Section */}
         <div>
           {!isCollapsed && (
-            <div className="px-3 pb-1.5 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+            <div className="px-3 pb-1.5 text-[11px] font-medium text-muted-foreground">
               Operations
             </div>
           )}
@@ -225,7 +224,7 @@ function SidebarNavigation({
                 title={isCollapsed ? item.name : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "flex items-center rounded-xl text-xs font-medium transition-all group",
+                    "flex items-center rounded-lg text-xs font-medium transition-colors duration-150",
                     isCollapsed ? "justify-center w-10 h-10 mx-auto" : "gap-3 px-3 py-2",
                     isActive
                       ? "bg-primary/15 text-primary font-semibold border-l-2 border-primary"
@@ -243,7 +242,7 @@ function SidebarNavigation({
         {/* Reports Section */}
         <div>
           {!isCollapsed && (
-            <div className="px-3 pb-1.5 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+            <div className="px-3 pb-1.5 text-[11px] font-medium text-muted-foreground">
               Analytics & Reports
             </div>
           )}
@@ -257,7 +256,7 @@ function SidebarNavigation({
                 title={isCollapsed ? item.name : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "flex items-center rounded-xl text-xs font-medium transition-all group",
+                    "flex items-center rounded-lg text-xs font-medium transition-colors duration-150",
                     isCollapsed ? "justify-center w-10 h-10 mx-auto" : "gap-3 px-3 py-2",
                     isActive
                       ? "bg-primary/15 text-primary font-semibold border-l-2 border-primary"
@@ -275,7 +274,7 @@ function SidebarNavigation({
         {/* System Section */}
         <div>
           {!isCollapsed && (
-            <div className="px-3 pb-1.5 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+            <div className="px-3 pb-1.5 text-[11px] font-medium text-muted-foreground">
               Preferences
             </div>
           )}
@@ -288,7 +287,7 @@ function SidebarNavigation({
                 title={isCollapsed ? item.name : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "flex items-center rounded-xl text-xs font-medium transition-all group",
+                    "flex items-center rounded-lg text-xs font-medium transition-colors duration-150",
                     isCollapsed ? "justify-center w-10 h-10 mx-auto" : "gap-3 px-3 py-2",
                     isActive
                       ? "bg-primary/15 text-primary font-semibold border-l-2 border-primary"
@@ -318,13 +317,13 @@ function SidebarNavigation({
               title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
               className="w-10 h-10 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted flex items-center justify-center transition-colors cursor-pointer"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
             </button>
 
             {/* Avatar Pill */}
             <div 
               title={`${userDisplayName} (${role === 'ADMIN' ? 'Administrator' : 'Staff'})`}
-              className="h-9 w-9 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0 border border-primary/30 cursor-pointer shadow-xs"
+              className="h-9 w-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold text-xs shrink-0 border border-primary/25 cursor-pointer"
             >
               {userInitials}
             </div>
@@ -339,16 +338,16 @@ function SidebarNavigation({
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-between p-2 rounded-xl bg-card border border-border/70 shadow-2xs">
+          <div className="flex items-center justify-between p-2 rounded-lg bg-card border border-border/70">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="h-9 w-9 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs shrink-0 border border-primary/30 shadow-xs">
+              <div className="h-9 w-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold text-xs shrink-0 border border-primary/25">
                 {userInitials}
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="text-xs font-semibold text-foreground truncate">
                   {userDisplayName}
                 </span>
-                <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wide">
+                <span className="text-[11px] text-muted-foreground font-medium">
                   {role === 'ADMIN' ? 'Administrator' : 'Staff Member'}
                 </span>
               </div>
@@ -361,7 +360,7 @@ function SidebarNavigation({
                 title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
                 className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
               </button>
               <button
                 type="button"
@@ -470,21 +469,21 @@ export function AppLayout() {
           </Button>
 
           {/* Location / Warehouse Badge */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/60 border border-border">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/60 border border-border">
+            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span className="hidden sm:inline text-muted-foreground font-normal">Location:</span>
-              <strong className="tracking-tight uppercase">KUVENTORY KIOSK & BODEGA</strong>
+              <span className="font-semibold">Main Kitchen & Bodega</span>
             </div>
           </div>
         </div>
 
-        {/* Center: Global Quick Search Button (Google Cloud Search Input style) */}
+        {/* Center: Global Quick Search Button */}
         <div className="hidden lg:flex items-center max-w-md w-full mx-6">
           <button
             type="button"
             onClick={() => setIsCommandOpen(true)}
-            className="w-full flex items-center justify-between px-3.5 py-2 text-xs text-muted-foreground bg-muted/40 hover:bg-muted/80 border border-border rounded-xl transition-all shadow-2xs group cursor-pointer"
+            className="w-full flex items-center justify-between px-3.5 py-2 text-xs text-muted-foreground bg-muted/40 hover:bg-muted/80 border border-border rounded-lg transition-colors duration-150 group cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground" />
@@ -515,7 +514,7 @@ export function AppLayout() {
             title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
             className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors cursor-pointer"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
           </button>
 
           {/* Quick Action Dropdown (Pure Solid Blue, No Gradient) */}
@@ -536,8 +535,8 @@ export function AppLayout() {
                   onClick={() => setQuickActionOpen(false)} 
                 />
                 <div className="absolute right-0 mt-2 w-56 bg-card rounded-xl shadow-xl border border-border py-2 z-40">
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Quick Operations
+                  <div className="px-3 py-1 text-[11px] font-medium text-muted-foreground">
+                    Quick operations
                   </div>
                   <button
                     type="button"
@@ -583,14 +582,14 @@ export function AppLayout() {
           {/* User Profile Pill */}
           <div className="hidden sm:flex items-center gap-2.5 pl-3 border-l border-border">
             <div className="flex flex-col items-end">
-              <span className="text-xs font-bold text-foreground">
+              <span className="text-xs font-semibold text-foreground">
                 {profile ? `${profile.first_name} ${profile.last_name || ''}`.trim() : 'User'}
               </span>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold">
+              <span className="text-[11px] text-muted-foreground font-medium">
                 {role}
               </span>
             </div>
-            <div className="h-8 w-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs border border-primary/30">
+            <div className="h-8 w-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold text-xs border border-primary/25">
               <UserIcon className="w-4 h-4" />
             </div>
             <button
@@ -608,7 +607,7 @@ export function AppLayout() {
       <div className="flex flex-1 overflow-hidden">
         {/* Desktop Sidebar Navigation (ChatGPT mechanism, smoothly collapsible) */}
         <aside className={cn(
-          "bg-card border-r border-border flex-col hidden md:flex shrink-0 transition-all duration-200 ease-in-out",
+          "bg-card border-r border-border flex-col hidden md:flex shrink-0 transition-[width] duration-200 ease-out",
           isSidebarCollapsed ? "w-16" : "w-64"
         )}>
           <SidebarNavigation 
@@ -628,7 +627,7 @@ export function AppLayout() {
             />
             <div className="relative flex w-72 max-w-xs flex-col bg-card border-r border-border">
               <div className="h-16 flex items-center px-4 border-b border-border justify-between">
-                <span className="font-bold text-sm uppercase tracking-wider text-foreground">Navigation Menu</span>
+                <span className="font-semibold text-sm text-foreground">Navigation</span>
                 <Button 
                   variant="ghost" 
                   className="p-1.5 h-8 w-8 text-muted-foreground hover:text-foreground" 

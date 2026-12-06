@@ -32,67 +32,67 @@
 
 @layer base {
   :root {
-    /* Google Cloud Console Clean Light Mode */
-    --background: 210 20% 98%;       /* #f8f9fa */
-    --foreground: 220 14% 12%;       /* #202124 */
+    /* Warm Kitchen Ledger Light Mode */
+    --background: 38 30% 96%;        /* #f8f6f2 */
+    --foreground: 24 14% 11%;        /* #1f1a17 */
 
     --card: 0 0% 100%;               /* #ffffff */
-    --card-foreground: 220 14% 12%;
+    --card-foreground: 24 14% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 14% 12%;
+    --popover-foreground: 24 14% 11%;
 
-    --primary: 217 91% 60%;          /* #1a73e8 Google Blue */
+    --primary: 16 76% 36%;           /* #a33b15 Terracotta */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 94%;        /* #f1f3f4 */
-    --secondary-foreground: 220 14% 12%;
+    --secondary: 34 20% 92%;         /* #efebe4 */
+    --secondary-foreground: 24 14% 11%;
 
-    --muted: 220 14% 94%;            /* #f1f3f4 */
-    --muted-foreground: 218 11% 40%; /* #5f6368 */
+    --muted: 34 20% 92%;             /* #efebe4 */
+    --muted-foreground: 28 8% 38%;   /* #686058 */
 
-    --accent: 220 14% 94%;
-    --accent-foreground: 220 14% 12%;
+    --accent: 34 20% 92%;
+    --accent-foreground: 24 14% 11%;
 
-    --destructive: 4 90% 58%;        /* #ea4335 Google Red */
+    --destructive: 0 72% 42%;        /* #b91c1c */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 218 17% 88%;           /* #dadce0 */
-    --input: 218 17% 88%;            /* #dadce0 */
+    --border: 34 18% 87%;            /* #e5dfd6 */
+    --input: 34 18% 87%;             /* #e5dfd6 */
     
-    --ring: 217 91% 60%;
+    --ring: 16 76% 36%;
     --radius: 0.5rem;
   }
 
   .dark {
-    /* Google Cloud Console Sleek Dark Mode (Solid Charcoal & Blue) */
-    --background: 225 10% 8%;        /* #121316 */
-    --foreground: 216 12% 95%;       /* #f1f3f4 */
+    /* Warm Kitchen Espresso Dark Mode */
+    --background: 24 12% 8%;         /* #161412 */
+    --foreground: 36 22% 93%;        /* #f1ede6 */
 
-    --card: 225 10% 11%;             /* #18191d */
-    --card-foreground: 216 12% 95%;
+    --card: 24 11% 11%;              /* #1f1b18 */
+    --card-foreground: 36 22% 93%;
 
-    --popover: 225 10% 11%;          /* #18191d */
-    --popover-foreground: 216 12% 95%;
+    --popover: 24 11% 11%;           /* #1f1b18 */
+    --popover-foreground: 36 22% 93%;
 
-    --primary: 217 91% 60%;          /* #1a73e8 / #388bfd Google Blue */
+    --primary: 16 68% 54%;           /* #d96b43 Warm Terracotta */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 224 10% 16%;        /* #22242c */
-    --secondary-foreground: 216 12% 95%;
+    --secondary: 24 10% 16%;         /* #2c2724 */
+    --secondary-foreground: 36 22% 93%;
 
-    --muted: 224 10% 15%;            /* #20222a */
-    --muted-foreground: 218 10% 65%; /* #9aa0a6 */
+    --muted: 24 10% 15%;             /* #292421 */
+    --muted-foreground: 32 10% 64%;  /* #aba298 */
 
-    --accent: 224 10% 15%;
-    --accent-foreground: 216 12% 95%;
+    --accent: 24 10% 15%;
+    --accent-foreground: 36 22% 93%;
 
-    --destructive: 4 90% 58%;        /* #ea4335 */
+    --destructive: 0 72% 52%;        /* #dc2626 */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 224 10% 21%;           /* #2d313a */
-    --input: 224 10% 21%;            /* #2d313a */
-    --ring: 217 91% 60%;
+    --border: 24 10% 21%;            /* #39332e */
+    --input: 24 10% 21%;             /* #39332e */
+    --ring: 16 68% 54%;
   }
 }
 
@@ -123,9 +123,9 @@
     color: hsl(var(--primary));
   }
   
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
     font-family: inherit;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
   }
 
   /* Accessibility & Focus States */

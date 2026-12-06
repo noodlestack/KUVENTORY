@@ -34,7 +34,7 @@ import {
   Legend 
 } from 'recharts';
 
-const CATEGORY_COLORS = ['#2563EB', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#64748B'];
+const CATEGORY_COLORS = ['#a33b15', '#b45309', '#15803d', '#57534e', '#c2410c', '#78716c', '#a8a29e'];
 
 export function InventoryLandingPage() {
   const navigate = useNavigate();
@@ -200,8 +200,8 @@ export function InventoryLandingPage() {
       {/* Top Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground uppercase">
-            Dashboard Overview
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Dashboard overview
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             Real-time stock monitoring, FEFO tracking, and daily inventory statistics.
@@ -228,16 +228,16 @@ export function InventoryLandingPage() {
       {/* Row 1: 4 Top KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Items */}
-        <Card className="bg-card border-border shadow-xs hover:shadow-md transition-shadow">
+        <Card className="bg-card border-border shadow-xs hover:shadow-sm transition-shadow">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Items</span>
+              <span className="text-xs font-semibold text-muted-foreground tracking-normal">Total Items</span>
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Package className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-foreground font-mono">{summary.totalItems}</span>
+              <span className="text-3xl font-semibold text-foreground font-mono tabular-nums">{summary.totalItems}</span>
               <span className="text-xs font-medium text-muted-foreground uppercase">SKUs</span>
             </div>
             <p className="text-xs text-muted-foreground mt-1">All active inventory items</p>
@@ -245,16 +245,16 @@ export function InventoryLandingPage() {
         </Card>
 
         {/* Low Stock */}
-        <Card className="bg-card border-border shadow-xs hover:shadow-md transition-shadow">
+        <Card className="bg-card border-border shadow-xs hover:shadow-sm transition-shadow">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Low Stock</span>
+              <span className="text-xs font-semibold text-muted-foreground tracking-normal">Low Stock</span>
               <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-amber-500 font-mono">{summary.lowStockCount}</span>
+              <span className="text-3xl font-semibold text-amber-500 font-mono tabular-nums">{summary.lowStockCount}</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 uppercase text-[10px]">
                 Attention
               </span>
@@ -264,16 +264,16 @@ export function InventoryLandingPage() {
         </Card>
 
         {/* Out of Stock */}
-        <Card className="bg-card border-border shadow-xs hover:shadow-md transition-shadow">
+        <Card className="bg-card border-border shadow-xs hover:shadow-sm transition-shadow">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Out of Stock</span>
+              <span className="text-xs font-semibold text-muted-foreground tracking-normal">Out of Stock</span>
               <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
                 <AlertOctagon className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-rose-500 font-mono">{summary.outOfStockCount}</span>
+              <span className="text-3xl font-semibold text-rose-500 font-mono tabular-nums">{summary.outOfStockCount}</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25 uppercase text-[10px]">
                 Critical
               </span>
@@ -283,16 +283,16 @@ export function InventoryLandingPage() {
         </Card>
 
         {/* Expiring Soon */}
-        <Card className="bg-card border-border shadow-xs hover:shadow-md transition-shadow">
+        <Card className="bg-card border-border shadow-xs hover:shadow-sm transition-shadow">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Expiring Soon</span>
+              <span className="text-xs font-semibold text-muted-foreground tracking-normal">Expiring Soon</span>
               <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center">
                 <Clock className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-orange-500 font-mono">{summary.expiringCount}</span>
+              <span className="text-3xl font-semibold text-orange-500 font-mono tabular-nums">{summary.expiringCount}</span>
               <span className="text-xs font-medium text-muted-foreground uppercase">Batches</span>
             </div>
             <p className="text-xs text-muted-foreground mt-1">Within next 30 days (FEFO)</p>
@@ -310,7 +310,7 @@ export function InventoryLandingPage() {
                 <Calendar className="w-4 h-4" />
               </div>
               <div>
-                <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+                <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                   Today&rsquo;s Inventory Summary
                 </CardTitle>
                 <span className="text-xs text-muted-foreground">
@@ -330,9 +330,9 @@ export function InventoryLandingPage() {
               <table className="w-full text-left text-sm whitespace-nowrap">
                 <thead>
                   <tr className="bg-muted/60 border-b border-border text-muted-foreground">
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs">Section</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs text-center">Total Items</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs text-right">Total Stock (Units)</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs">Section</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs text-center">Total Items</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs text-right">Total Stock (Units)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
@@ -341,10 +341,10 @@ export function InventoryLandingPage() {
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                       GRILLED STOCK
                     </td>
-                    <td className="px-6 py-3.5 text-center font-mono font-medium text-foreground">
+                    <td className="px-6 py-3.5 text-center font-mono tabular-nums font-medium text-foreground">
                       {summary.grilledItems}
                     </td>
-                    <td className="px-6 py-3.5 text-right font-mono font-bold text-foreground">
+                    <td className="px-6 py-3.5 text-right font-mono tabular-nums font-semibold text-foreground">
                       {summary.grilledStock.toLocaleString()}
                     </td>
                   </tr>
@@ -353,10 +353,10 @@ export function InventoryLandingPage() {
                       <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
                       PORTION STOCK
                     </td>
-                    <td className="px-6 py-3.5 text-center font-mono font-medium text-foreground">
+                    <td className="px-6 py-3.5 text-center font-mono tabular-nums font-medium text-foreground">
                       {summary.portionItems}
                     </td>
-                    <td className="px-6 py-3.5 text-right font-mono font-bold text-foreground">
+                    <td className="px-6 py-3.5 text-right font-mono tabular-nums font-semibold text-foreground">
                       {summary.portionStock.toLocaleString()}
                     </td>
                   </tr>
@@ -365,22 +365,22 @@ export function InventoryLandingPage() {
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                       PER CASES
                     </td>
-                    <td className="px-6 py-3.5 text-center font-mono font-medium text-foreground">
+                    <td className="px-6 py-3.5 text-center font-mono tabular-nums font-medium text-foreground">
                       {summary.caseItems}
                     </td>
-                    <td className="px-6 py-3.5 text-right font-mono font-bold text-foreground">
+                    <td className="px-6 py-3.5 text-right font-mono tabular-nums font-semibold text-foreground">
                       {summary.caseStock.toLocaleString()}
                     </td>
                   </tr>
-                  <tr className="bg-emerald-500/10 font-bold border-t-2 border-emerald-500/30">
-                    <td className="px-6 py-4 text-emerald-500 uppercase tracking-wider text-xs flex items-center gap-2">
+                  <tr className="bg-emerald-500/10 font-semibold border-t-2 border-emerald-500/30">
+                    <td className="px-6 py-4 text-emerald-500 tracking-normal text-xs flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                       TOTAL INVENTORY BALANCE
                     </td>
-                    <td className="px-6 py-4 text-center font-mono text-emerald-500">
+                    <td className="px-6 py-4 text-center font-mono tabular-nums text-emerald-500">
                       {summary.totalItems}
                     </td>
-                    <td className="px-6 py-4 text-right font-mono text-emerald-500 text-base">
+                    <td className="px-6 py-4 text-right font-mono tabular-nums text-emerald-500 text-base">
                       {summary.totalStock.toLocaleString()}
                     </td>
                   </tr>
@@ -401,7 +401,7 @@ export function InventoryLandingPage() {
               <div className="p-1.5 rounded-md bg-amber-500/10 text-amber-500">
                 <AlertTriangle className="w-4 h-4" />
               </div>
-              <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+              <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                 Recent Alerts
               </CardTitle>
             </div>
@@ -412,7 +412,7 @@ export function InventoryLandingPage() {
           <CardContent className="p-4 flex-1 divide-y divide-border/60">
             {recentNotifications.length === 0 && summary.lowStockCount === 0 && summary.outOfStockCount === 0 ? (
               <div className="py-8 text-center text-muted-foreground text-xs">
-                No active critical alerts. All stock is healthy!
+                No active critical alerts. All stock is within par.
               </div>
             ) : (
               <div className="space-y-3 pt-1">
@@ -421,7 +421,7 @@ export function InventoryLandingPage() {
                   <div key={item.id} className="flex items-start gap-3 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25">
                     <AlertOctagon className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-rose-500 truncate">OUT OF STOCK</div>
+                      <div className="text-xs font-semibold text-rose-500 truncate">OUT OF STOCK</div>
                       <div className="text-xs text-muted-foreground truncate">{item.item_name} has 0 remaining.</div>
                     </div>
                   </div>
@@ -432,7 +432,7 @@ export function InventoryLandingPage() {
                   <div key={item.id} className="flex items-start gap-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25">
                     <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-amber-500 truncate">LOW STOCK</div>
+                      <div className="text-xs font-semibold text-amber-500 truncate">LOW STOCK</div>
                       <div className="text-xs text-muted-foreground truncate">
                         {item.item_name} has only {item.current_qty} {item.unit} left (min: {item.min_qty}).
                       </div>
@@ -445,7 +445,7 @@ export function InventoryLandingPage() {
                   <div key={b.id} className="flex items-start gap-3 p-2.5 rounded-xl bg-orange-500/10 border border-orange-500/25">
                     <Clock className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-orange-500 truncate">EXPIRING SOON</div>
+                      <div className="text-xs font-semibold text-orange-500 truncate">EXPIRING SOON</div>
                       <div className="text-xs text-muted-foreground truncate">
                         {b.items?.item_name} ({b.batch_code}) expires {format(new Date(b.expiry_date), 'MMM dd')}.
                       </div>
@@ -468,7 +468,7 @@ export function InventoryLandingPage() {
                 <TrendingUp className="w-4 h-4" />
               </div>
               <div>
-                <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+                <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                   Weekly Stock Movements (In vs Out)
                 </CardTitle>
                 <span className="text-xs text-muted-foreground">Transaction velocity overview</span>
@@ -482,12 +482,12 @@ export function InventoryLandingPage() {
                   <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#80868b' }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#80868b' }} axisLine={false} tickLine={false} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#18191d', borderRadius: '8px', border: '1px solid #2d313a', color: '#f1f3f4', fontSize: '12px' }}
-                    labelStyle={{ color: '#9aa0a6' }}
+                    contentStyle={{ backgroundColor: '#1f1b18', borderRadius: '8px', border: '1px solid #39332e', color: '#f1f3f4', fontSize: '12px' }}
+                    labelStyle={{ color: '#aba298' }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
-                  <Bar dataKey="inStock" name="Stock In" fill="#1a73e8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="outStock" name="Stock Out (Sales/Usage)" fill="#ea4335" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="inStock" name="Stock In" fill="#a33b15" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="outStock" name="Stock Out (Sales/Usage)" fill="#78716c" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -502,7 +502,7 @@ export function InventoryLandingPage() {
                 <PieChartIcon className="w-4 h-4" />
               </div>
               <div>
-                <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+                <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                   Stock by Category
                 </CardTitle>
                 <span className="text-xs text-muted-foreground">Inventory quantity distribution</span>
@@ -531,7 +531,7 @@ export function InventoryLandingPage() {
                       ))}
                     </Pie>
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#18191d', borderRadius: '8px', border: '1px solid #2d313a', color: '#f1f3f4', fontSize: '12px' }} 
+                      contentStyle={{ backgroundColor: '#1f1b18', borderRadius: '8px', border: '1px solid #39332e', color: '#f1f3f4', fontSize: '12px' }} 
                     />
                     <Legend wrapperStyle={{ fontSize: '11px' }} />
                   </PieChart>
@@ -551,7 +551,7 @@ export function InventoryLandingPage() {
               <div className="p-1.5 rounded-md bg-primary/10 text-primary">
                 <Activity className="w-4 h-4" />
               </div>
-              <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+              <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                 Recent Activity Audit Stream
               </CardTitle>
             </div>
@@ -564,11 +564,11 @@ export function InventoryLandingPage() {
               <table className="w-full text-left text-sm whitespace-nowrap">
                 <thead>
                   <tr className="bg-muted/60 border-b border-border text-muted-foreground">
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs">Time</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs">User</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs text-center">Action</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs">Item</th>
-                    <th className="px-6 py-3 font-bold uppercase tracking-wider text-xs text-right">Details</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs">Time</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs">User</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs text-center">Action</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs">Item</th>
+                    <th className="px-6 py-3 font-semibold tracking-normal text-xs text-right">Details</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
@@ -605,7 +605,7 @@ export function InventoryLandingPage() {
                             {userDisplay}
                           </td>
                           <td className="px-6 py-3.5 text-center">
-                            <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wide ${badgeStyle}`}>
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold uppercase tracking-wide ${badgeStyle}`}>
                               {icon}
                               {tx.action_type}
                             </span>
@@ -613,7 +613,7 @@ export function InventoryLandingPage() {
                           <td className="px-6 py-3.5 text-xs font-semibold text-foreground">
                             {tx.item_name || 'Item'}
                           </td>
-                          <td className="px-6 py-3.5 text-right font-mono text-xs font-bold text-foreground">
+                          <td className="px-6 py-3.5 text-right font-mono tabular-nums text-xs font-semibold text-foreground">
                             {prefix}{Math.abs(tx.quantity)}
                           </td>
                         </tr>
@@ -633,7 +633,7 @@ export function InventoryLandingPage() {
               <div className="p-1.5 rounded-md bg-amber-500/10 text-amber-500">
                 <Layers className="w-4 h-4" />
               </div>
-              <CardTitle className="text-sm font-bold text-foreground uppercase tracking-wider">
+              <CardTitle className="text-sm font-semibold text-foreground tracking-normal">
                 FEFO Priority Queue
               </CardTitle>
             </div>
@@ -654,27 +654,27 @@ export function InventoryLandingPage() {
                   const isExpired = expiryDate && expiryDate < now;
                   const diffDays = expiryDate ? Math.ceil((expiryDate.getTime() - now.getTime()) / (1000 * 3600 * 24)) : null;
 
-                  let priorityLabel = 'NORMAL';
+                  let priorityLabel = 'Normal';
                   let priorityBadge = 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/25';
 
                   if (isExpired) {
-                    priorityLabel = 'EXPIRED';
+                    priorityLabel = 'Expired';
                     priorityBadge = 'bg-rose-500/15 text-rose-500 border border-rose-500/25';
                   } else if (index === 0) {
-                    priorityLabel = 'USE FIRST';
-                    priorityBadge = 'bg-rose-600 text-white animate-pulse';
+                    priorityLabel = 'Use first';
+                    priorityBadge = 'bg-rose-600 text-white';
                   } else if (index === 1) {
-                    priorityLabel = 'NEXT';
-                    priorityBadge = 'bg-amber-500 text-white';
+                    priorityLabel = 'Next';
+                    priorityBadge = 'bg-amber-600 text-white';
                   }
 
                   return (
                     <div key={batch.id} className="p-2.5 rounded-xl border border-border bg-muted/30 flex items-center justify-between">
                       <div className="min-w-0 pr-2">
-                        <div className="text-xs font-bold text-foreground truncate">
+                        <div className="text-xs font-semibold text-foreground truncate">
                           {batch.items?.item_name || 'Item'}
                         </div>
-                        <div className="text-[11px] text-muted-foreground font-mono">
+                        <div className="text-[11px] text-muted-foreground font-mono tabular-nums">
                           {batch.batch_code} • {batch.quantity} {batch.items?.unit}
                         </div>
                         <div className="text-[10px] text-muted-foreground/80 mt-0.5">
@@ -682,7 +682,7 @@ export function InventoryLandingPage() {
                           {diffDays !== null && !isExpired && ` (${diffDays} days left)`}
                         </div>
                       </div>
-                      <span className={`inline-flex px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider shrink-0 ${priorityBadge}`}>
+                      <span className={`inline-flex px-2 py-0.5 rounded-lg text-[10px] font-semibold tracking-normal shrink-0 ${priorityBadge}`}>
                         {priorityLabel}
                       </span>
                     </div>
